@@ -1,20 +1,11 @@
 *! version 0.2.2 09nov2026
 *! Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com)
-* 0.2.2 09nov2026: every argument is passed to Python in single quotes on
-*       macOS and Linux, so title() and paths keep double quotes and $ text
-*       (the shell used to drop or expand them); on Windows the default
-*       interpreter is python and the shell line is wrapped so cmd.exe keeps
-*       its quotes; spaces around the ; separators in scandirs() are ignored.
-*       Python side: folders such as tmp, temp or venv are excluded only below
-*       a scan root (a root inside such a folder used to give zero activity),
-*       exclusions work with Windows paths, and scanner(auto) walks a folder
-*       when Spotlight finds nothing in it.
-* 0.2.1 09nov2026: expand a leading ~ in the generator script path (findfile
-*       returns ~/... under the default macOS and Linux PLUS, which the shell
-*       passed to Python unexpanded, so nothing ran and rc was 0), in python()
-*       and in output(); stop with r(498) when the generator does not finish;
-*       stop with r(601) when timesheet_generator.py is not installed
-* 0.2.0 27jun2026
+* 0.2.2 09nov2026: any characters in title() and paths; python is the default
+*       interpreter on Windows; spaces around ; in scandirs(); excluded folder
+*       names matched below each scan folder only
+* 0.2.1 09nov2026: leading ~ in the generator path, python(), and output();
+*       confirms that the timesheet was written
+* 0.2.0 27jun2026: Python package plus Stata wrapper
 program define mytimesheet
     version 16.0
     syntax [anything(name=period)] [, START(string) END(string) OUTPUT(string) PYTHON(string) SCANDIRs(string) BOUNDARY(string) ROLLING SCANNER(string) TITLE(string) QUIET]

@@ -296,26 +296,9 @@ that comes earlier on the ado-path. Delete or rename that copy, then type
 
 ## Changelog
 
-- **Stata wrapper 0.2.2 / Python package 0.2.1 (9 Nov 2026):** the wrapper passes
-  every argument in single quotes on macOS and Linux (double quotes and `$` text
-  in `title()` or paths used to be dropped or expanded by the shell), defaults to
-  `python` on Windows and wraps the shell line so `cmd.exe` keeps its quotes.
-  `scandirs()` ignores spaces around `;`. Python: excluded folder names (`tmp`,
-  `temp`, `venv`, `.git` and so on) are matched as whole names below the scan
-  root only, so a root under `/tmp` or `~/Documents/Temp` no longer gives zero
-  activity, and exclusions now work with Windows paths; `--scanner auto` walks a
-  folder when Spotlight returns nothing for it. The Stata package no longer
-  copies `README.md`, `LICENSE`, `pyproject.toml` and `requirements.txt` as
-  ancillary files.
-- **Stata wrapper 0.2.1 (9 Nov 2026):** the wrapper expands a leading `~` in the
-  generator path, `python()`, and `output()`. Before, under the default macOS or
-  Linux PLUS folder, `findfile` returned `~/.../timesheet_generator.py`, the shell
-  passed it to Python unexpanded inside quotes, Python could not open it, and the
-  command did nothing with rc 0. The wrapper now also stops with error 498 when
-  the generator does not finish (`timesheet_generator.py` writes a marker passed
-  with `--done-file` only on success), and with error 601 when the script is not
-  installed. The Python package itself is unchanged at 0.2.0.
-- **0.2.0 (27 Jun 2026):** Python package plus Stata wrapper.
+- **Stata wrapper 0.2.2 / Python package 0.2.1** (2026-11-09): `title()` and paths may contain any characters, including double quotes and `$`. On Windows the default interpreter is `python`. `scandirs()` accepts spaces around `;`. Excluded folder names (`tmp`, `temp`, `venv`, `.git`, and so on) are matched as whole names below the scan folder only, also in Windows paths. `--scanner auto` walks a folder when Spotlight has no results for it.
+- **Stata wrapper 0.2.1** (2026-11-09): a leading `~` works in the generator path, `python()`, and `output()`. The wrapper confirms that the timesheet was written. It stops with error 498 if it was not, or error 601 if the script is not installed.
+- **0.2.0** (2026-06-27): Python package plus Stata wrapper.
 
 ## Author
 

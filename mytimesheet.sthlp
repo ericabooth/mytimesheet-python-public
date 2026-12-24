@@ -146,14 +146,16 @@ The expected copy is the one under your PLUS folder ({cmd:sysdir}). If
 
 {title:Changes}
 
-{pstd}0.2.2 (09nov2026): arguments keep double quotes and {cmd:$} text; Windows
-default {cmd:python} and quoting; {cmd:scandirs()} ignores spaces around {cmd:;};
-excluded folders are matched only below each scan root (a root under {cmd:/tmp}
-or {cmd:Temp} no longer gives zero activity) and on Windows paths;
-{cmd:scanner(auto)} walks a folder when Spotlight finds nothing.
+{pstd}0.2.2 (09nov2026): {cmd:title()} and paths may contain any characters,
+including double quotes and {cmd:$}. On Windows the default interpreter is
+{cmd:python}. {cmd:scandirs()} accepts spaces around {cmd:;}. Excluded folder names
+are matched below each scan folder only, also in Windows paths. {cmd:scanner(auto)}
+walks a folder when Spotlight has no results for it.
 
-{pstd}0.2.1 (09nov2026): {cmd:~} expansion; error 498 when the generator does not
-finish.
+{pstd}0.2.1 (09nov2026): accepts a leading {cmd:~}. Confirms that the timesheet was
+written, and stops with error 498 if it was not.
+
+{pstd}0.2.0 (27jun2026): Python package plus Stata wrapper.
 
 {title:Author}
 
