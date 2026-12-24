@@ -27,17 +27,31 @@ You can override those scan roots from the command line, a Stata option, or the
 
 ## Install Python Requirements
 
-From this folder:
+The Stata command requires Stata 16 or later. The Python package requires Python
+3.9 or later and `openpyxl` 3.1 or later.
+
+To use the Python package, get this folder first, then install the requirements
+from inside it:
 
 ```bash
+git clone https://github.com/ericabooth/mytimesheet-python-public.git
+cd mytimesheet-python-public
 python3 -m pip install -r requirements.txt
 ```
 
-If you are using the Stata wrapper on a Mac with Homebrew Python, install into
-the same Python Stata will call:
+On a Mac with Homebrew Python, the Stata command uses `/opt/homebrew/bin/python3`
+first, and current Homebrew Python does not accept `pip install` outside a
+virtual environment. Make a virtual environment once:
 
 ```bash
-/opt/homebrew/bin/python3 -m pip install -r requirements.txt
+/opt/homebrew/bin/python3 -m venv ~/mytimesheet-env
+~/mytimesheet-env/bin/python3 -m pip install "openpyxl>=3.1"
+```
+
+Then name it in `python()`:
+
+```stata
+mytimesheet last-week, python("~/mytimesheet-env/bin/python3")
 ```
 
 For editable local development:
@@ -178,10 +192,15 @@ Use a specific Python executable:
 mytimesheet last-month, python("/opt/homebrew/bin/python3") output("timesheet.xlsx")
 ```
 
-Install `openpyxl` into a specific Python executable:
+Install `openpyxl` in a virtual environment and use that Python:
 
 ```bash
-/opt/homebrew/bin/python3 -m pip install openpyxl
+/opt/homebrew/bin/python3 -m venv ~/mytimesheet-env
+~/mytimesheet-env/bin/python3 -m pip install "openpyxl>=3.1"
+```
+
+```stata
+mytimesheet last-week, python("~/mytimesheet-env/bin/python3")
 ```
 
 ## Workbook Logic
@@ -241,21 +260,23 @@ mytimesheet last-week, scanner(walk)
 
 This means Stata launched a Python interpreter that does not have `openpyxl`.
 Check the interpreter printed by the wrapper, then install `openpyxl` into that
-interpreter:
+interpreter. Current Homebrew Python does not accept `pip install` outside a
+virtual environment, so make one that has `openpyxl`:
 
 ```bash
-/opt/homebrew/bin/python3 -m pip install openpyxl
+/opt/homebrew/bin/python3 -m venv ~/mytimesheet-env
+~/mytimesheet-env/bin/python3 -m pip install "openpyxl>=3.1"
 ```
 
-Or point Stata to a Python that already has `openpyxl`:
+Then point Stata to that Python, or to any other Python that already has
+`openpyxl`:
 
 ```stata
-mytimesheet last-week, python("/opt/homebrew/bin/python3")
+mytimesheet last-week, python("~/mytimesheet-env/bin/python3")
 ```
 
-if `/usr/bin/python3` does not have `openpyxl`, while
-`/opt/homebrew/bin/python3` does. The ado wrapper now prefers the Homebrew
-interpreter automatically when it exists.
+The Stata command uses `/opt/homebrew/bin/python3` when it exists, so `openpyxl`
+must be in that Python or in the one you name in `python()`.
 
 ### `which mytimesheet` finds the wrong file
 
@@ -266,10 +287,10 @@ which mytimesheet
 adopath
 ```
 
-If `which mytimesheet` returns something other than the path under
-`PLUS` (typically `~/Library/Application Support/Stata/ado/plus/m/`),
-an earlier copy from elsewhere on the adopath is shadowing the package.
-`ado uninstall mytimesheet` and re-run `net install`.
+If `which mytimesheet` shows a path outside your PLUS folder (on a Mac usually
+`~/Library/Application Support/Stata/ado/plus/m/`), Stata is using another copy
+that comes earlier on the ado-path. Delete or rename that copy, then type
+`discard`.
 
 
 
@@ -298,4 +319,4 @@ an earlier copy from elsewhere on the adopath is shadowing the package.
 
 ## Author
 
-Eric A. Booth, Sr Researcher, Texas2036.org (eric.a.booth@gmail.com).
+Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com).

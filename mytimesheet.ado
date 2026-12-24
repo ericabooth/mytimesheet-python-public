@@ -1,5 +1,5 @@
 *! version 0.2.2 09nov2026
-*! Eric A. Booth
+*! Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com)
 * 0.2.2 09nov2026: every argument is passed to Python in single quotes on
 *       macOS and Linux, so title() and paths keep double quotes and $ text
 *       (the shell used to drop or expand them); on Windows the default

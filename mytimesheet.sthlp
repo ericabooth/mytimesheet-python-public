@@ -97,20 +97,26 @@ scanner used); errors and the saved-workbook line are still shown.
 {title:Python requirements}
 
 {pstd}
-The selected Python must have {cmd:openpyxl} installed. On many Macs,
-{cmd:/usr/bin/python3} does not include user-installed packages, while Homebrew
-Python at {cmd:/opt/homebrew/bin/python3} often does. The wrapper therefore
-prefers Homebrew Python when it is present.
+The Stata command requires Stata 16 or later. The Python package requires Python
+3.9 or later and {cmd:openpyxl} 3.1 or later.
 
 {pstd}
-To install the required Python package into Homebrew Python, run this in Terminal:
-
-{phang2}{cmd:/opt/homebrew/bin/python3 -m pip install openpyxl}{p_end}
+The selected Python must have {cmd:openpyxl} installed. When {cmd:python()} is
+not given, the command uses Homebrew Python at {cmd:/opt/homebrew/bin/python3}
+if it is present.
 
 {pstd}
-To force a specific Python from Stata, use:
+Current Homebrew Python does not accept {cmd:pip install} outside a virtual
+environment. Make one that has {cmd:openpyxl} by running these lines in Terminal:
 
-{phang2}{cmd:. mytimesheet last-week, python("/opt/homebrew/bin/python3")}{p_end}
+{phang2}{cmd:/opt/homebrew/bin/python3 -m venv ~/mytimesheet-env}{p_end}
+{phang2}{cmd:~/mytimesheet-env/bin/python3 -m pip install "openpyxl>=3.1"}{p_end}
+
+{pstd}
+Then name that Python, or any other Python you want Stata to use, in
+{cmd:python()}:
+
+{phang2}{cmd:. mytimesheet last-week, python("~/mytimesheet-env/bin/python3")}{p_end}
 
 {title:Examples}
 
@@ -134,8 +140,9 @@ If Stata finds an older copy, run:
 {phang2}{cmd:. adopath}{p_end}
 
 {pstd}
-The expected copy is the one under your PLUS folder ({cmd:sysdir}); if another
-copy shadows it, {cmd:ado uninstall mytimesheet} and run {cmd:net install} again.
+The expected copy is the one under your PLUS folder ({cmd:sysdir}). If
+{cmd:which} shows another copy, delete or rename that copy, then type
+{cmd:discard}.
 
 {title:Changes}
 
@@ -151,4 +158,4 @@ finish.
 {title:Author}
 
 {pstd}
-Eric A. Booth. MIT licensed.
+Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com). MIT licensed.
