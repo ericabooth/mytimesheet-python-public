@@ -142,8 +142,10 @@ The wrapper expands a leading `~` in the installed script path (which is how
 `python()`, and in `output()`. If Python does not run or the generator stops
 with an error, `mytimesheet` stops with Stata error 498 after Python's message.
 Every argument (paths, `scandirs()`, `title()`) is passed to Python in single
-quotes on macOS and Linux, so double quotes and `$` text arrive unchanged; spaces
-around the `;` separators in `scandirs()` are ignored.
+quotes on macOS and Linux, so double quotes and amounts such as `$5` arrive
+unchanged. Stata replaces `$US` with the contents of a global macro named `US`
+before the command starts, so type `\$US` to keep that text. Spaces around the `;`
+separators in `scandirs()` are ignored.
 
 ### Install in Stata
 
@@ -296,7 +298,8 @@ that comes earlier on the ado-path. Delete or rename that copy, then type
 
 ## Changelog
 
-- **Stata wrapper 0.2.2 / Python package 0.2.1** (2026-11-09): `title()` and paths may contain any characters, including double quotes and `$`. On Windows the default interpreter is `python`. `scandirs()` accepts spaces around `;`. Excluded folder names (`tmp`, `temp`, `venv`, `.git`, and so on) are matched as whole names below the scan folder only, also in Windows paths. `--scanner auto` walks a folder when Spotlight has no results for it.
+- **Stata wrapper 0.2.3** (2026-12-25): `\$` in `output()` and `python()` stays as typed, as it does in `title()`.
+- **Stata wrapper 0.2.2 / Python package 0.2.1** (2026-11-09): `title()` and paths may contain double quotes and `$`. On Windows the default interpreter is `python`. `scandirs()` accepts spaces around `;`. Excluded folder names (`tmp`, `temp`, `venv`, `.git`, and so on) are matched as whole names below the scan folder only, also in Windows paths. `--scanner auto` walks a folder when Spotlight has no results for it.
 - **Stata wrapper 0.2.1** (2026-11-09): a leading `~` works in the generator path, `python()`, and `output()`. The wrapper confirms that the timesheet was written. It stops with error 498 if it was not, or error 601 if the script is not installed.
 - **0.2.0** (2026-06-27): Python package plus Stata wrapper.
 

@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.2.2 09nov2026}{...}
+{* *! version 0.2.3 25dec2026}{...}
 {title:Title}
 
 {p2colset 5 20 22 2}{...}
@@ -47,7 +47,9 @@ or {cmd:output()} is expanded the same way. If Python does not run, or the
 generator stops with an error, {cmd:mytimesheet} stops with error 498 after
 Python's own message, so a do-file does not carry on as if a workbook had been
 written. On macOS and Linux every argument is passed to Python in single quotes,
-so double quotes and {cmd:$} text in {cmd:title()} or in paths arrive unchanged.
+so double quotes and amounts such as {cmd:$5} in {cmd:title()} or in paths arrive
+unchanged. Stata replaces {cmd:$US} with the contents of a global macro named
+{cmd:US} before the command starts, so type {cmd:\$US} to keep that text.
 
 {title:Options}
 
@@ -146,8 +148,11 @@ The expected copy is the one under your PLUS folder ({cmd:sysdir}). If
 
 {title:Changes}
 
-{pstd}0.2.2 (09nov2026): {cmd:title()} and paths may contain any characters,
-including double quotes and {cmd:$}. On Windows the default interpreter is
+{pstd}0.2.3 (25dec2026): {cmd:\$} in {cmd:output()} and {cmd:python()} stays as
+typed, as it does in {cmd:title()}.
+
+{pstd}0.2.2 (09nov2026): {cmd:title()} and paths may contain double quotes and
+{cmd:$}. On Windows the default interpreter is
 {cmd:python}. {cmd:scandirs()} accepts spaces around {cmd:;}. Excluded folder names
 are matched below each scan folder only, also in Windows paths. {cmd:scanner(auto)}
 walks a folder when Spotlight has no results for it.

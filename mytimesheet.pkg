@@ -8,7 +8,7 @@ d Support: eric.a.booth@gmail.com
 d
 d Requires: Stata 16.0 or newer, and Python 3.9 or newer with openpyxl
 d
-d Distribution-Date: 20261224
+d Distribution-Date: 20261225
 f mytimesheet.ado
 f mytimesheet.sthlp
 f timesheet_generator.py

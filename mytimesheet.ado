@@ -1,5 +1,6 @@
-*! version 0.2.2 09nov2026
+*! version 0.2.3 25dec2026
 *! Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com)
+* 0.2.3 25dec2026: \$ in output() and python() stays as typed
 * 0.2.2 09nov2026: any characters in title() and paths; python is the default
 *       interpreter on Windows; spaces around ; in scandirs(); excluded folder
 *       names matched below each scan folder only
@@ -52,8 +53,11 @@ program define mytimesheet
     * The shell does not expand ~ inside double quotes, and findfile returns
     * ~/... when PLUS is the default ~/Library/.../plus/ or ~/ado/plus/
     foreach opt in script python output {
-        _mytimesheet_tilde `"``opt''"'
-        local `opt' `"`r(path)'"'
+        mata: st_local("tilde", strofreal(_mytimesheet_istilde(st_local("`opt'"))))
+        if `tilde' {
+            _mytimesheet_home
+            mata: st_local("`opt'", st_local("home") + usubstr(st_local("`opt'"), 2, .))
+        }
     }
 
     * Python's exit status does not come back through -shell-, so the
@@ -107,28 +111,32 @@ program define mytimesheet
     capture erase `"`donefile'"'
 end
 
-program define _mytimesheet_tilde, rclass
-    args path
-    if substr(`"`path'"', 1, 1) == "~" & inlist(substr(`"`path'"', 2, 1), "", "/", "\\") {
-        local home : env HOME
-        if "`c(os)'" == "Windows" {
-            local up : env USERPROFILE
-            local hd : env HOMEDRIVE
-            local hp : env HOMEPATH
-            if `"`up'"' != "" local home `"`up'"'
-            else if `"`hd'`hp'"' != "" local home `"`hd'`hp'"'
-        }
-        if `"`home'"' == "" {
-            di as error "cannot expand ~: HOME is not set"
-            exit 601
-        }
-        local rest = substr(`"`path'"', 2, .)
-        local path `"`home'`rest'"'
+* The user's home folder, returned in the caller's local home
+program define _mytimesheet_home
+    local home : env HOME
+    if "`c(os)'" == "Windows" {
+        local up : env USERPROFILE
+        local hd : env HOMEDRIVE
+        local hp : env HOMEPATH
+        if `"`up'"' != "" local home `"`up'"'
+        else if `"`hd'`hp'"' != "" local home `"`hd'`hp'"'
     }
-    return local path `"`path'"'
+    if `"`home'"' == "" {
+        di as error "cannot expand ~: HOME is not set"
+        exit 601
+    }
+    c_local home `"`home'"'
 end
 
 mata:
+// 1 when the path starts with ~ alone, ~/ or ~\, 0 otherwise. The path is
+// read in Mata so that a $ in it stays as typed.
+real scalar _mytimesheet_istilde(string scalar p)
+{
+    return(usubstr(p, 1, 1) == "~" &
+           (ustrlen(p) == 1 | usubstr(p, 2, 1) == "/" | usubstr(p, 2, 1) == char(92)))
+}
+
 // Quote the caller's local called name for the shell and store it in the
 // local q_name (q_ plus that name): single quotes for sh/zsh (with ' written as '\''), double
 // quotes for cmd.exe (with " replaced by ').
