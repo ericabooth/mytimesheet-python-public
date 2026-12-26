@@ -13,7 +13,8 @@ account. By default it discovers common local folders on the current machine:
 - `~/Desktop`
 
 You can override those scan roots from the command line, a Stata option, or the
-`MYTIMESHEET_SCAN_DIRS` environment variable.
+`MYTIMESHEET_SCAN_DIRS` environment variable. If the variable is set, its folders are
+scanned as well as those you name in the command or option.
 
 ## Files
 
