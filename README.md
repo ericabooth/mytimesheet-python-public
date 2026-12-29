@@ -1,24 +1,24 @@
 # mytimesheet
 
-`mytimesheet` creates an Excel timesheet estimate from local file modification
-activity. It is a Python package first, with a small Stata wrapper for users who
-want to launch the Python workflow from Stata.
+`mytimesheet` estimates your work hours from the modification times of files on
+your computer and writes them to an Excel timesheet. It is a Python package, and
+a small Stata wrapper lets you run it from Stata.
 
-The package does not hard-code a person, machine, date range, or Google Drive
-account. By default it discovers common local folders on the current machine:
+No person, machine, date range, or Google Drive account is hard-coded. By default
+the package looks for these common folders on the current machine:
 
 - `~/Library/CloudStorage/GoogleDrive-*/My Drive`
 - `~/Library/CloudStorage/GoogleDrive-*/Shared drives`
 - `~/Documents`
 - `~/Desktop`
 
-You can override those scan roots from the command line, a Stata option, or the
+To scan other folders instead, name them on the command line, in a Stata option, or in the
 `MYTIMESHEET_SCAN_DIRS` environment variable. If the variable is set, its folders are
 scanned as well as those you name in the command or option.
 
 ## Files
 
-- `mytimesheet/`: reusable Python package.
+- `mytimesheet/`: Python package.
 - `timesheet_generator.py`: compatibility entrypoint for direct script use.
 - `pyproject.toml`: package metadata and console-script entrypoint.
 - `requirements.txt`: minimal Python dependency list.
@@ -119,8 +119,8 @@ MYTIMESHEET_SCAN_DIRS="$HOME/Documents;$HOME/Desktop" \
 
 ## Stata Usage
 
-The Stata wrapper is a helper that sends options to Python and creates the Excel
-workbook. The Python package remains the source of the workbook logic.
+The Stata wrapper sends your options to the Python package, which builds the Excel
+workbook.
 
 The wrapper chooses Python in this order when `python()` is not supplied:
 
@@ -212,7 +212,7 @@ The generated workbook has two sheets:
 
 - `Summary`: daily rows with formulas for earliest start, latest end, estimated
   elapsed work span, workday flag, and weekly summary totals.
-- `Activity`: folder-level evidence showing work date, folder name, folder path,
+- `Activity`: one row per folder and workday, with work date, folder name, folder path,
   earliest action, latest action, and file modification counts.
 
 The default workday boundary is `02:00`. File changes before 2 AM count toward
@@ -220,16 +220,16 @@ the previous workday. You can change this with `--boundary HH:MM` in Python or
 `boundary(HH:MM)` in Stata.
 
 Estimated work hours are the elapsed span between the first and last observed
-file activity for a workday. Treat this as an evidence-backed estimate, not a
-literal time clock.
+file activity for a workday. Treat them as an estimate based on file activity, not
+as a time-clock record.
 
 ## Scanner Behavior
 
 On macOS, `mytimesheet` uses Spotlight (`mdfind`) when available because it is
 much faster for large Google Drive and local folders. If Spotlight is unavailable,
 fails for a folder, or finds nothing in a folder (for example one outside the
-Spotlight index), the default `auto` scanner walks that folder instead and says
-so. `--scanner spotlight` uses Spotlight only.
+Spotlight index), the default `auto` scanner searches that folder file by file and
+prints a message. `--scanner spotlight` uses Spotlight only.
 
 You can force a scanner:
 
@@ -244,18 +244,18 @@ The Stata equivalent is:
 mytimesheet last-week, scanner(walk)
 ```
 
-## Notes and Caveats
+## Notes
 
 - The output depends on local file modification timestamps and the directories
   the user chooses to scan.
 - Some cloud-sync tools preserve server-side timestamps rather than local edit
   times. Review the `Activity` sheet before using the output for reporting.
-- The package excludes common noisy folders such as `.git`, virtual
+- The package skips common folders that add noise, such as `.git`, virtual
   environments, caches, `node_modules`, `tmp`/`temp`, and system metadata
   files. Folder names are matched exactly, and only below each scan root, so a
-  scan root that itself sits inside a folder called `tmp` or `venv` still works.
-- If no activity is found, the workbook is still created with date rows and empty
-  activity evidence.
+  scan root that is itself inside a folder called `tmp` or `venv` still works.
+- If no activity is found, the workbook is still created, with date rows and no
+  activity records.
 
 ## Troubleshooting
 
